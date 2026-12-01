@@ -6,6 +6,7 @@
 .dockerignore
 git-hooks
 scripts
+!scripts/sync_skills.py
 
 # Python
 **/__pycache__
