@@ -27,7 +27,7 @@ from fastmcp.skills.provider import SkillsDirectoryProvider
 from dockstore_mcp.api import DockstoreApi
 from dockstore_mcp.config import Settings
 
-__all__ = ["SKILLS_DIR", "register"]
+__all__ = ["SKILLS_DIR", "instructions", "register"]
 
 logger = logging.getLogger(__name__)
 
@@ -41,3 +41,11 @@ def register(mcp: FastMCP, settings: Settings, api: DockstoreApi) -> None:
         logger.warning("No agent skills found at %s; run `make sync-skills` to serve them", SKILLS_DIR)
         return
     mcp.add_provider(SkillsDirectoryProvider(roots=SKILLS_DIR))
+
+
+def instructions() -> str:
+    """A sentence for the server's instructions pointing at the skills served, or nothing when there are none."""
+    uris = sorted(f"skill://{main.parent.name}/SKILL.md" for main in SKILLS_DIR.glob("*/SKILL.md"))
+    if not uris:
+        return ""
+    return f"\nAgent skills that explain how to use these tools well are served at: {', '.join(uris)}\n"

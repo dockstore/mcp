@@ -70,3 +70,17 @@ async def test_the_skill_is_listed_through_the_skills_extension(server: FastMCP)
     async with Client(server, extensions=[SkillsClientExtension()]) as client:
         listed = await client.list_skills()
     assert [skill.uri for skill in listed] == ["skill://dockstore/SKILL.md"]
+
+
+async def test_the_instructions_point_at_the_skills(
+    tmp_path: Path, settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "skills" / "demo").mkdir(parents=True)
+    (tmp_path / "skills" / "demo" / "SKILL.md").write_text(
+        "---\nname: demo\ndescription: A demo.\n---\n", encoding="utf-8"
+    )
+    monkeypatch.setattr(skills, "SKILLS_DIR", tmp_path / "skills")
+    assert "skill://demo/SKILL.md" in (create_server(settings).instructions or "")
+
+    monkeypatch.setattr(skills, "SKILLS_DIR", tmp_path / "missing")
+    assert "skill://" not in (create_server(settings).instructions or "")

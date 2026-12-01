@@ -28,7 +28,7 @@ from starlette.responses import JSONResponse
 
 from dockstore_mcp.api import DockstoreApi
 from dockstore_mcp.config import Settings, get_settings
-from dockstore_mcp.tools import register_all
+from dockstore_mcp.tools import register_all, skills
 
 __all__ = ["create_server", "mcp"]
 
@@ -113,7 +113,7 @@ def create_server(settings: Settings | None = None, api: DockstoreApi | None = N
     mcp: FastMCP = FastMCP(
         name="dockstore",
         version=settings.server_version,
-        instructions=INSTRUCTIONS,
+        instructions=INSTRUCTIONS + skills.instructions(),
         website_url=settings.dockstore_public_url,
         middleware=[
             # Outermost, so a call's duration includes connecting to Dockstore.
