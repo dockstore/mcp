@@ -8,6 +8,10 @@ dist/
 .venv/
 venv/
 
+# Fetched from dockstore/agent-skills by scripts/sync_skills.py
+src/dockstore_mcp/skills/
+src/dockstore_mcp/skills.tmp/
+
 # Tooling
 .pytest_cache/
 .ruff_cache/

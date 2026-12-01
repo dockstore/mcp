@@ -1,4 +1,4 @@
-.PHONY: help install git-hooks test smoke lint format typecheck check run run-http docker-build docker-run clean
+.PHONY: help install sync-skills git-hooks test smoke lint format typecheck check run run-http docker-build docker-run clean
 
 VENV ?= .venv
 PY   ?= $(VENV)/bin/python
@@ -13,9 +13,12 @@ help: ## Show this help
 $(VENV): ## Create the development virtualenv
 	python3 -m venv $(VENV)
 
-install: $(VENV) git-hooks ## Install the package and development dependencies
+install: $(VENV) git-hooks sync-skills ## Install the package and development dependencies
 	$(PIP) install --upgrade pip
 	$(PIP) install -e '.[dev]'
+
+sync-skills: ## Fetch the agent skills from dockstore/agent-skills (pinned in scripts/sync_skills.py)
+	python3 scripts/sync_skills.py
 
 git-hooks: ## Register the git-secrets hooks (requires git-secrets)
 	bash scripts/install-git-hooks.sh
@@ -52,5 +55,5 @@ docker-run: ## Run the container image on port 8000
 	docker run --rm -p 8000:8000 $(IMAGE)
 
 clean: ## Remove build and cache artifacts
-	rm -rf build dist .pytest_cache .ruff_cache .mypy_cache src/*.egg-info
+	rm -rf src/dockstore_mcp/skills build dist .pytest_cache .ruff_cache .mypy_cache src/*.egg-info
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

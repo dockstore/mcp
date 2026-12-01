@@ -25,6 +25,9 @@ ENV PATH="/opt/venv/bin:${PATH}"
 
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
+COPY scripts/sync_skills.py ./scripts/sync_skills.py
+# The skills the server serves live in dockstore/agent-skills; fetch the pinned version into the package.
+RUN python scripts/sync_skills.py
 # pip is only needed to build the venv; its vendored copies of msgpack and
 # setuptools otherwise show up as CVEs in the runtime image.
 RUN pip install . \

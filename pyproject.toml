@@ -19,7 +19,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 dependencies = [
-    "fastmcp>=4.0.3,<5",
+    "fastmcp>=4.2.6,<5",
     "httpx2>=2.13,<3",
     "pydantic-settings>=2.7",
     # cryptography (pulled in via fastmcp -> authlib) ships arm64-only macOS wheels
@@ -47,6 +47,11 @@ Issues = "https://github.com/dockstore/dockstore/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dockstore_mcp"]
+# Git-ignored, fetched by scripts/sync_skills.py; hatch would otherwise leave them out.
+artifacts = ["src/dockstore_mcp/skills/**"]
+
+[tool.hatch.build.targets.sdist]
+artifacts = ["src/dockstore_mcp/skills/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
