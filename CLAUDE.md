@@ -15,7 +15,8 @@ talking to Dockstore's GA4GH Tool Registry Service (TRS) API and its own proprie
 ## Commands
 
 ```bash
-make install      # create .venv and install package + dev deps (also registers git-secrets hooks)
+make install      # create .venv and install package + dev deps (also registers git-secrets hooks, fetches agent skills)
+make sync-skills  # fetch the agent skills from dockstore/agent-skills into src/dockstore_mcp/skills/ (git-ignored)
 make test         # run pytest
 make lint         # ruff check + ruff format --check
 make format       # ruff check --fix + ruff format
@@ -113,6 +114,11 @@ back from the installed package's metadata at runtime (`importlib.metadata.versi
     entry's `versions` give the ids `get_version` takes, whose `files` give the paths
     `get_file` takes. Each limits what it returns by default (`version_limit`,
     `description_limit`, `file_limit`, `content_limit`); null returns everything.
+  - `skills.py` — serves the agent skills in `src/dockstore_mcp/skills/` as `skill://<name>/SKILL.md` resources and
+    over the MCP skills extension (`skills/list`, `skills/get`). `dockstore/agent-skills` is the single source of
+    those skills: `scripts/sync_skills.py` fetches them at the commit pinned in `AGENT_SKILLS_REF` (bump it to pick up
+    changes). Run by `make install`, CI, and the Dockerfile; hatch `artifacts` ships them in the wheel. Don't edit
+    the fetched files; change them in `agent-skills`. Tests that need them skip when they haven't been synced.
 - `src/dockstore_mcp/__main__.py` — CLI entry point (`dockstore-mcp`); layers argparse
   flags over env-derived `Settings`, then runs the server over stdio or HTTP.
 

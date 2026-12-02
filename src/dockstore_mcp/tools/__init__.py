@@ -22,7 +22,7 @@ from fastmcp import FastMCP
 
 from dockstore_mcp.api import DockstoreApi
 from dockstore_mcp.config import Settings
-from dockstore_mcp.tools import entries, search, trs
+from dockstore_mcp.tools import entries, search, skills, trs
 
 __all__ = ["register_all"]
 
@@ -32,3 +32,4 @@ def register_all(mcp: FastMCP, settings: Settings, api: DockstoreApi) -> None:
     search.register(mcp, settings, api)
     entries.register(mcp, settings, api)
     trs.register(mcp, settings, api)
+    skills.register(mcp, settings, api)
