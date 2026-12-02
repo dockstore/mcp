@@ -30,8 +30,8 @@ import urllib.request
 from pathlib import Path, PurePosixPath
 
 AGENT_SKILLS_REPO = "dockstore/agent-skills"
-#: Commit (preferably) or tag to fetch. TODO: move to a commit on the default branch once SEAB-7802's PR merges.
-AGENT_SKILLS_REF = "ac702fb43983eedc22ca2993672121000d72ff6d"
+#: Release tag (or commit) of dockstore/agent-skills to fetch.
+AGENT_SKILLS_REF = "0.0.1"
 
 #: Directory in the repository that holds one folder per skill.
 SOURCE_DIR = "skills"
